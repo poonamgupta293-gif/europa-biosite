@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Product } from "../types/product";
 import ProductCard from "./ProductCard";
 import { searchProducts } from "../services/productSearchService";
@@ -28,15 +28,12 @@ export default function ProductListing({ products }: ProductListingProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const productsPerPage = 3;
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [searchTerm, selectedCategory, selectedMaterial, selectedSterile]);
-
   const clearAllFilters = () => {
     setSearchTerm("");
     setSelectedCategory("All");
     setSelectedMaterial("All");
     setSelectedSterile("All");
+    setCurrentPage(1);
   };
   const searchResult = searchProducts(products, {
     searchTerm,
@@ -57,13 +54,19 @@ export default function ProductListing({ products }: ProductListingProps) {
           type="text"
           placeholder="Search products..."
           value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
+          onChange={(event) => {
+            setSearchTerm(event.target.value);
+            setCurrentPage(1);
+          }}
         />
 
         <select
           className="category-select"
           value={selectedCategory}
-          onChange={(event) => setSelectedCategory(event.target.value)}
+          onChange={(event) => {
+            setSelectedCategory(event.target.value);
+            setCurrentPage(1);
+          }}
         >
           {categories.map((category) => (
             <option key={category} value={category}>
@@ -75,7 +78,10 @@ export default function ProductListing({ products }: ProductListingProps) {
         <select
           className="category-select"
           value={selectedMaterial}
-          onChange={(event) => setSelectedMaterial(event.target.value)}
+          onChange={(event) => {
+            setSelectedMaterial(event.target.value);
+            setCurrentPage(1);
+          }}
         >
           {materials.map((material) => (
             <option key={material} value={material}>
@@ -87,7 +93,10 @@ export default function ProductListing({ products }: ProductListingProps) {
         <select
           className="category-select"
           value={selectedSterile}
-          onChange={(event) => setSelectedSterile(event.target.value)}
+          onChange={(event) => {
+            setSelectedSterile(event.target.value);
+            setCurrentPage(1);
+          }}
         >
           <option value="All">Any sterility</option>
           <option value="Yes">Sterile</option>

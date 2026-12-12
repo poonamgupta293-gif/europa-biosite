@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getProductById, getProducts } from "../../../services/productService";
+import { getProductById } from "../../../services/productService";
 import { notFound } from "next/navigation";
 import VariantSelector from "../../../components/VariantSelector";
+import Image from "next/image";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -55,7 +56,13 @@ function ProductDetails({ id }: { id: string }) {
     <div className="pdp-layout">
       <section className="pdp-information">
         <div className="pdp-image-container">
-          <img src={product.image} alt={product.name} className="pdp-image" />
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={400}
+            height={300}
+            className="pdp-image"
+          />
         </div>
 
         <h1>{product.name}</h1>

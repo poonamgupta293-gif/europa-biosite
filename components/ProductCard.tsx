@@ -1,6 +1,7 @@
 import type { Product } from "../types/product";
 import { getVariantCommerce } from "../services/commerceService";
 import Link from "next/link";
+import Image from "next/image";
 
 interface ProductCardProps {
   product: Product;
@@ -14,7 +15,13 @@ export default function ProductCard({ product, subsidiary }: ProductCardProps) {
   return (
     <div className="product-card">
       <div className="product-image-container">
-        <img src={product.image} alt={product.name} className="product-image" />
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={400}
+          height={300}
+          className="product-image"
+        />
       </div>
       <h2>{product.name}</h2>
       <p className="product-description">{product.description}</p>

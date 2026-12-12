@@ -1,7 +1,6 @@
 "use client";
 
 export default function Error({
-  error,
   reset,
 }: {
   error: Error & { digest?: string };
@@ -10,10 +9,8 @@ export default function Error({
   return (
     <main>
       <h2>Something went wrong!</h2>
-      <p>We couldn't load the products. Please try again.</p>
-      <button onClick={() => reset()}>
-        Try Again
-      </button>
+      <p>We couldn&apos;t load the products. Please try again.</p>
+      <button onClick={() => reset()}>Try Again</button>
     </main>
   );
 }

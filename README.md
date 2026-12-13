@@ -9,6 +9,15 @@ A product catalogue for life science and laboratory supplies, built with Next.js
 - Navigate through paginated results.
 - Open individual product pages to view specifications and available variants.
 
+## Assumptions and scope
+
+- Product and commerce data is mock data in `data/`, accessed through `services/`.
+  In production these services would call the search engine, PIM and commerce backend.
+- Search and filtering run in memory in the browser, which is fine for this small data set but not for 15 million SKUs.
+- Price and availability are mock values per variant and subsidiary (UK, Germany).
+  The listing defaults to UK; the product page lets you switch subsidiary.
+- Not built: basket/checkout, sorting, real search engine, PIM integration, caching strategy, sitemaps and structured data.
+
 Product and commerce data is currently provided locally in the `data/` directory; the app does not require an `.env` file.
 
 ## Requirements
